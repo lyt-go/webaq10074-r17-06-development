@@ -55,12 +55,37 @@
       </div>
       <button type="button" id="maintenance-followup-finish" disabled>办结定位并下载回执</button>
       <output id="maintenance-followup-work-result" role="status"></output>
+      <h3>换机接办（更换后的新设备）</h3>
+      <p>新设备仍选入同一份原交班单和同一构建的公开、私有目录完成定位；再选入原席出具的换机办理依据，确认新机接办后下载换机回执。</p>
+      <label>换机办理依据 <input id="maintenance-switch-order" type="file" accept="application/json,.json"></label>
+      <output id="maintenance-switch-order-identity" role="status"></output>
+      <div id="maintenance-followup-switch-panel" hidden>
+        <label>本席名称 <input id="maintenance-switch-seat" maxlength="80"></label>
+        <button type="button" id="maintenance-switch-accept" disabled>确认新机接办并下载新机确认</button>
+        <output id="maintenance-switch-claim-result" role="status"></output>
+        <button type="button" id="maintenance-switch-finish" disabled>办结定位并下载换机回执</button>
+        <output id="maintenance-switch-work-result" role="status"></output>
+      </div>
     </section>
     <section aria-labelledby="followup-register-title">
       <h2 id="followup-register-title">登记接手席确认</h2>
       <label>内部接管确认 <input id="maintenance-followup-claim-file" type="file" accept="application/json,.json"></label>
       <button type="button" id="maintenance-followup-register" disabled>登记接管确认</button>
       <output id="maintenance-followup-register-result" role="status"></output>
+    </section>
+    <section aria-labelledby="switch-origin-title">
+      <h2 id="switch-origin-title">换机接办 · 原席查询与出具依据</h2>
+      <p>只凭原复查号即可查出原交班单是否已登记接管、是否可靠结案；原设备接管已登记且未结案时，可出具绑定原接管确认的换机办理依据。收回新机接办确认后在此登记，新机回执仍在下方结案区导入。</p>
+      <form id="maintenance-switch-query-form">
+        <label>原复查单号 <input id="maintenance-switch-review" required></label>
+        <button type="submit" id="maintenance-switch-query">查询原交班单状态</button>
+      </form>
+      <output id="maintenance-switch-status" role="status"></output>
+      <button type="button" id="maintenance-switch-issue" disabled>出具换机办理依据并下载</button>
+      <output id="maintenance-switch-issue-result" role="status"></output>
+      <label>新机接办确认 <input id="maintenance-switch-claim-file" type="file" accept="application/json,.json"></label>
+      <button type="button" id="maintenance-switch-claim-register" disabled>登记新机接办确认</button>
+      <output id="maintenance-switch-register-result" role="status"></output>
     </section>
     <section aria-labelledby="followup-close-title">
       <h2 id="followup-close-title">凭交班回执结案</h2>
